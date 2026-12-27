@@ -5,5 +5,10 @@
     "Erdos709.erdos_709.variants.ersu_lower",
     "Erdos709.erdos_709.variants.van_doorn_lower"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
