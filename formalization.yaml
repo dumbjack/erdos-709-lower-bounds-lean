@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Erdős Problem 709 — van Doorn and Erdős–Surányi Lower Bounds on Distinct Multiples
+  description: Lean 4 formalization by Gemini Neon of Erdos709.erdos_709.variants.van_doorn_lower
+    and Erdos709.erdos_709.variants.ersu_lower from google-deepmind/formal-conjectures,
+    proving the van Doorn (2026) lower bound log n / log log n << f(n) and the
+    Erdős–Surányi (1959) lower bound (log n)^c << f(n) via scaling, smooth-number
+    pigeonhole obstruction, recurrence acceleration, Rankin's trick, and Chebyshev's
+    prime bound.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B83
+  - 11N25
+sources:
+- title: On the length of an interval that contains distinct multiples of the first n positive integers
+  authors:
+  - Wouter van Doorn
+  location: Integers (2026), #A7 (arXiv:2601.16972, [vD26])
+  type: paper
+  relationship: formalizes
+  note: Establishes the lower bound log n / log log n << f(n) via smooth numbers and
+    an interval-covering obstruction.
+- title: Bemerkungen zu einer Aufgabe eines mathematischen Wettbewerbs
+  authors:
+  - Paul Erdős
+  - János Surányi
+  location: Mat. Lapok 10 (1959), 39–48 ([ErSu59])
+  type: paper
+  relationship: formalizes
+  note: Proves the original lower bound (log n)^c << f(n) for some constant c > 0.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/709.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/709.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statements: Erdos709.erdos_709.variants.van_doorn_lower
+    and Erdos709.erdos_709.variants.ersu_lower.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/709.lean
+  relationship: adapts
+  note: Adapted Erdos709.window, Erdos709.HasDistinctMultiples, Erdos709.IsAdmissible,
+    Erdos709.f, Erdos709.erdos_709.variants.van_doorn_lower, and
+    Erdos709.erdos_709.variants.ersu_lower.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos709.erdos_709.variants.van_doorn_lower
+    and Erdos709.erdos_709.variants.ersu_lower from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos709
+  statements:
+  - name: erdos_709.variants.van_doorn_lower
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/709.lean.
+  - name: erdos_709.variants.ersu_lower
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/709.lean.
